@@ -1,0 +1,45 @@
+<h2>Template Driven Form</h2>
+<form (ngSubmit)="submit()" #todoForm="ngForm">
+    <pre>
+        todoForm:
+        valid: {{ todoForm.valid }} - invalid: {{ todoForm.invalid }}
+        dirty: {{ todoForm.dirty }} - pristine: {{ todoForm.pristine }}
+        touched: {{ todoForm.touched }} - untouched: {{ todoForm.untouched }}
+    </pre>
+
+  <div class="mb-3">
+    <label for="todoTitle" class="form-label">Todo title</label>
+    <input
+      #todoTitle="ngModel"
+      type="text"
+      required
+      [(ngModel)]="todoFormModel.title"
+      class="form-control"
+      name="todoTitle"
+      id="todoTitle"
+    />
+
+    @if (todoTitle.invalid && todoTitle.touched) {
+      <div>Title required</div>
+    }
+    <pre>
+        todoTitle:
+        valid: {{ todoTitle.valid }} - invalid: {{ todoTitle.invalid }}
+        dirty: {{ todoTitle.dirty }} - pristine: {{ todoTitle.pristine }}
+        touched: {{ todoTitle.touched }} - untouched: {{ todoTitle.untouched }}
+    </pre>
+
+
+  </div>
+  <div class="mb-3 form-field">
+    <input
+      type="checkbox"
+      [(ngModel)]="todoFormModel.completed"
+      id="todoCompleted"
+      name="todoCompleted"
+      class="check"
+    />
+    <label for="todoCompleted">Completed ?</label>
+  </div>
+  <button type="submit" class="btn-solid theme-primary" [disabled]="todoForm.invalid">Submit</button>
+</form>

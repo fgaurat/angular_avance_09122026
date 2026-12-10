@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:3000
+###
+
+GET {{baseUrl}}/todos
+
+
+###
+
+GET {{baseUrl}}/todos/1
+
+###
+
+DELETE {{baseUrl}}/todos/200
+
+###
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+    "title":"Test api",
+    "completed":true
+
+}
