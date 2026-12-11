@@ -1,0 +1,27 @@
+<form [formGroup]="todoForm" (ngSubmit) = "submit()">
+  
+<div class="mb-3">
+    <label for="todoTitle" class="form-label">Todo title</label>
+    <input formControlName="title" type="text" class="form-control" id="todoTitle">
+  </div>
+
+  @let title =todoForm.controls.title;
+
+    @if(title.invalid && title.touched){
+        <div class="alert theme-danger">
+            Titre requis
+        </div>
+    }
+
+  <div class="mb-3 form-field">
+    <input formControlName="completed" type="checkbox" id="todoCompleted" class="check">
+    <label for="todoCompleted">Completed ?</label>
+  </div>
+  <button 
+  type="submit" 
+  class="btn-solid theme-primary"
+  [disabled]="todoForm.invalid"
+  
+  >
+  Submit</button>
+</form>

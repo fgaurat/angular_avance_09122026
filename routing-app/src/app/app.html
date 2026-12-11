@@ -1,0 +1,23 @@
+<h1>{{ title() }}</h1>
+
+<nav>
+  <a routerLink="/">Home</a>
+  <br />
+  <a routerLink="/page-01">page-01</a>
+  <br />
+  <a routerLink="/page-02">page-02</a>
+  <br />
+  <a routerLink="/page-03/fred">page-03 / fred</a>
+  <br />
+  <a routerLink="/page-03/">page-03</a>
+  <br />
+  <br />
+  isAdmin: {{isAdmin()}}
+  <br />
+  @if (isAdmin()) {
+    <a routerLink="/page-04/">page-04</a>
+    <br />
+  }
+</nav>
+
+<router-outlet />

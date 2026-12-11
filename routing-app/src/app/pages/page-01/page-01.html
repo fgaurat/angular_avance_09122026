@@ -1,0 +1,10 @@
+<p>page-01 works!</p>
+
+
+<button (click)="onToggle()">toggle</button>
+
+@if(toggle()){
+    @defer () {
+        <app-large-component/>
+    }
+}

@@ -1,0 +1,20 @@
+<h2>todo-signal-form</h2>
+<form [formRoot]="todoForm">
+  <div class="mb-3">
+    <label for="todoTitle2" class="form-label">Todo title</label>
+    <input [formField]="todoForm.title" type="text" class="form-control" id="todoTitle2">
+    @if(todoForm.title().invalid() && todoForm.title().touched()){
+        <div class="alert theme-danger">
+            @for(error of todoForm.title().errors();track error.kind){
+              <div class="invalid-feedback d-block">{{error.message}}</div>
+            }
+        </div>      
+    }
+
+  </div>
+  <div class="mb-3 form-field">
+    <input [formField]="todoForm.completed" type="checkbox" id="todoCompleted2" class="check">
+    <label for="todoCompleted2">Completed ?</label>
+  </div>
+  <button type="submit" class="btn-solid theme-primary" [disabled]="todoForm().invalid()">Submit</button>
+</form>

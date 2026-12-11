@@ -2,9 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { TodoService } from '../../services/todo';
 import { NewTodo } from '../../models/todo';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import { JsonPipe } from '@angular/common';
 
 @Component({
-  imports: [FormField, FormRoot],
+  imports: [FormField, FormRoot,JsonPipe],
   selector: 'app-todo-signal-form',
   styleUrl: './todo-signal-form.css',
   templateUrl: './todo-signal-form.html',
@@ -23,7 +24,9 @@ export class TodoSignalForm {
     },
     {
       submission:{
-        action:()=>{}
+        action:async (field)=>{
+          this.todoService.save(field().value())
+        }
 
       }
     }
