@@ -1,0 +1,37 @@
+
+<h1>Hello, {{ title() }}</h1>
+
+
+count: {{count()}}
+<br>
+count2: {{count2()}}
+<br>
+doubleCount: {{doubleCount()}}
+<br>
+linkedCount: {{linkedCount()}}
+<br>
+{{doubleCountValue}}
+<br>
+<button (click)="setTo12()" >setTo12</button>
+<br>
+<button (click)="inc()" >inc</button>
+<br>
+<button (click)="inc2()" >inc2</button>
+<button (click)="incLinkedCount()" >incLinkedCount</button>
+
+<hr>
+
+<app-hello-input [name]="name"/>
+<hr>
+<app-hello-model [(name)]="name"/>
+<hr>
+
+<app-counter-inc/>
+<app-counter-show/>
+
+<ul>
+@for(todo of todos.value();track todo.id){
+    <li>{{todo.title}}</li>
+
+}
+</ul>

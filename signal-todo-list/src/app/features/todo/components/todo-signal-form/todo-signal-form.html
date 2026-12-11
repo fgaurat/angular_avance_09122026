@@ -1,0 +1,12 @@
+<h2>todo-signal-form</h2>
+<form [formRoot]="todoForm">
+  <div class="mb-3">
+    <label for="todoTitle" class="form-label">Todo title</label>
+    <input [formField]="todoForm.title" type="text" class="form-control" id="todoTitle">
+  </div>
+  <div class="mb-3 form-field">
+    <input [formField]="todoForm.completed" type="checkbox" id="todoCompleted" class="check">
+    <label for="todoCompleted">Completed ?</label>
+  </div>
+  <button type="submit" class="btn-solid theme-primary">Submit</button>
+</form>
